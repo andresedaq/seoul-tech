@@ -1,0 +1,21 @@
+.cart-widget-container {
+  display: flex;
+  align-items: center; 
+  position: relative; 
+}
+
+.cart {
+  width: 30px; 
+  height: auto;
+}
+
+.item-count {
+  position: absolute;
+  top: -8px;  
+  right: -8px; 
+  background-color: red; 
+  color: white;
+  font-size: 0.7em;
+  padding: 2px 5px;
+  border-radius: 50%; 
+}
