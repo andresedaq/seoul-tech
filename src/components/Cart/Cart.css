@@ -1,0 +1,116 @@
+/* --- GENERAL LAYOUT --- */
+.cart {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 70, 145, 0.12);
+}
+
+.title-cart {
+    text-align: center;
+    color: #004b91;
+    font-size: 28px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* --- ITEM INDIVIDUAL DEL CARRITO --- */
+.item-cart {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #f4f8ff;
+    border: 1px solid #d5e6ff;
+}
+
+.item-cart:hover {
+    transform: scale(1.01);
+}
+
+.img-item-cart {
+    width: 120px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* --- TEXTOS DEL PRODUCTO --- */
+.text-item-cart {
+    color: #003e7e;
+    font-size: 16px;
+    font-weight: 500;
+    min-width: 120px;
+}
+
+/* --- BOTÓN ELIMINAR PRODUCTO --- */
+.delete-item-cart {
+    margin-left: auto;
+    border: none;
+    background: #ff4b4b;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.delete-item-cart:hover {
+    background: #ff2f2f;
+    transform: scale(1.05);
+}
+
+/* --- ZONA INFERIOR DEL CARRITO --- */
+.info-cart {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.text-info-cart {
+    font-size: 22px;
+    color: #003e7e;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+/* --- BOTÓN CONTINUAR COMPRA --- */
+.button-continue-cart {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-right: 10px;
+    text-decoration: none;
+    background: #007bff;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.button-continue-cart:hover {
+    background: #0068d6;
+    transform: scale(1.03);
+}
+
+/* --- BOTÓN VACIAR CARRITO --- */
+.button-delete-cart {
+    padding: 12px 22px;
+    border: none;
+    background: #ff4b4b;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.button-delete-cart:hover {
+    background: #ff2f2f;
+    transform: scale(1.03);
+}

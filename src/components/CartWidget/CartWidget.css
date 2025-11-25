@@ -1,21 +1,29 @@
-.cart-widget-container {
+.cart-widget {
+  position: relative;
   display: flex;
-  align-items: center; 
-  position: relative; 
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #0b0b0b;
+  cursor: pointer;
 }
 
-.cart {
-  width: 30px; 
-  height: auto;
-}
-
-.item-count {
+.cart-widget p {
   position: absolute;
-  top: -8px;  
-  right: -8px; 
-  background-color: red; 
+  top: -6px;
+  right: -10px;
+  background-color: #007bff; /* azul Samsung */
   color: white;
-  font-size: 0.7em;
-  padding: 2px 5px;
-  border-radius: 50%; 
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  min-width: 20px;
+  text-align: center;
+  line-height: 16px;
+}
+
+.cart-widget:hover {
+  transform: scale(1.1);
+  transition: 0.2s ease-in-out;
 }

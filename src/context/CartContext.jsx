@@ -1,66 +1,54 @@
-import React, { useState, createContext, useContext } from "react";
+import { createContext, useState, useEffect } from "react";
 
+//creamos nuestro context
 const CartContext = createContext();
 
-export const useCart = () => useContext(CartContext);
+const CartProvider = ({ children }) => {
+  const cartLocalStorage = JSON.parse(localStorage.getItem("cart-ecommerce"));
+  const [cart, setCart] = useState( cartLocalStorage ? cartLocalStorage : [] );
 
+  useEffect(()=> {
+    localStorage.setItem("cart-ecommerce", JSON.stringify(cart));
+  }, [cart])
 
-export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState([]);
+  const addProduct = (newProduct) => {
+    const indexProduct = cart.findIndex((productCart)=> productCart.id === newProduct.id );
 
-  const addItem = (productToAdd, quantity) => {
-
-    const existingProductIndex = cart.findIndex(prod => prod.id === productToAdd.id);
-
-    if (existingProductIndex !== -1) {
-
-      const updatedCart = cart.map((prod, index) => {
-        if (index === existingProductIndex) {
-
-          const newQuantity = prod.quantity + quantity;
-          return { ...prod, quantity: newQuantity > prod.stock ? prod.stock : newQuantity };
-        }
-        return prod;
-      });
-      setCart(updatedCart);
-    } else {
-
-      const newQuantity = quantity > productToAdd.stock ? productToAdd.stock : quantity;
-      setCart([...cart, { ...productToAdd, quantity: newQuantity }]);
-    }
-  };
-
-  const removeItem = (productId) => {
-    const updatedCart = cart.filter(prod => prod.id !== productId);
-    setCart(updatedCart);
-  };
-
-  const clearCart = () => {
-    setCart([]);
-  };
-
-  const getCartTotalItems = () => {
-    return cart.reduce((total, prod) => total + prod.quantity, 0);
-  };
-
-  const getCartTotalPrice = () => {
-    return cart.reduce((total, prod) => total + (prod.price * prod.quantity), 0);
+    if(indexProduct === -1){
+      //agregar el producto como nuevo
+      setCart( [ ...cart, newProduct ] );
+    }else{
+      //modificar solamente la cantidad del producto
+      const newCart = [...cart];
+      newCart[indexProduct].quantity = newCart[indexProduct].quantity + newProduct.quantity;
+      setCart(newCart);
+    }    
   }
 
-  const contextValue = {
-    cart,
-    addItem,
-    removeItem,
-    clearCart,
-    getCartTotalItems,
-    getCartTotalPrice
-  };
+  const totalQuantity = () => {
+    const quantity = cart.reduce( (total, productCart) => total + productCart.quantity, 0 );
+    return quantity;
+  }
 
-  return (
-    <CartContext.Provider value={contextValue}>
+  const totalPrice = () => {
+    const total = cart.reduce( (total, productCart ) => total + ( productCart.price * productCart.quantity ), 0 );
+    return total;
+  }
+
+  const deleteProductById = (productId) => {
+    const productsFiltered = cart.filter( (productCart) => productCart.id !== productId );
+    setCart(productsFiltered);
+  }
+
+  const deleteCart = () => {
+    setCart([]);
+  }
+
+  return(
+    <CartContext.Provider value={ { cart, addProduct, totalQuantity, totalPrice, deleteProductById, deleteCart } } >
       {children}
     </CartContext.Provider>
-  );
+  )
 };
 
-export default CartContext;
+export { CartContext, CartProvider };

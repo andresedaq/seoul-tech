@@ -1,18 +1,18 @@
-import React from 'react';
-import './CartWidget.css';
-import Cart from '../../assets/cart.svg';
-import { useCart } from '../../context/CartContext'; 
+import { FaShoppingCart } from "react-icons/fa";
+import { useContext } from 'react';
+import { CartContext } from '../../context/CartContext';
+import { Link } from 'react-router-dom';
+import "./cartwidget.css";
 
-function CartWidget() {
-
-  const { getCartTotalItems } = useCart();
-  const totalItems = getCartTotalItems();
+const CartWidget = () => {
+  const { totalQuantity } = useContext(CartContext);
+  const quantity = totalQuantity();
 
   return (
-    <div className="cart-widget-container">
-      <img src={Cart} alt="Carrito" className='cart' />
-      <span className='item-count'>{totalItems}</span>
-    </div>
+    <Link to="/cart" className="cart-widget">
+      <FaShoppingCart size={30} />
+      <p>{ quantity !== 0 && quantity }</p>
+    </Link>
   )
 }
 

@@ -1,40 +1,31 @@
-import React, { useState } from 'react';
-import './ItemCount.css';
+import { useState } from "react";
+import "./itemcount.css";
 
-const ItemCount = ({ stock, initial = 1, onAdd }) => {
+const ItemCount = ({ stock, addToCart }) => {
+  const [count, setCount] = useState(1);
 
-  const [count, setCount] = useState(initial);
-
-
-  const increment = () => {
-    if (count < stock) {
-      setCount(count + 1);
-    }
-  };
-
-  const decrement = () => {
+  const handleClickDecrement = () => {
     if (count > 1) {
       setCount(count - 1);
     }
   };
 
-  return (
-    <div className="item-count-container">
-      <div className="count-controls">
-        <button className="control-btn" onClick={decrement}>-</button>
-        <span className="count-number">{count}</span>
-        <button className="control-btn" onClick={increment}>+</button>
-      </div>
+  const handleClickIncrement = () => {
+    if (count < stock) {
+      setCount(count + 1);
+    }
+  };
 
-      <button 
-        className="add-to-cart-btn" 
-        onClick={() => onAdd(count)}
-        disabled={stock === 0}
-      >
-        {stock === 0 ? "Sin Stock" : "Agregar al Carrito"}
-      </button>
+  return (
+    <div className="item-count">
+      <div className="controls-count">
+        <button onClick={handleClickDecrement} >-</button>
+        <p>{count}</p>
+        <button onClick={handleClickIncrement} >+</button>
+      </div>
+      <button className="button-add-count" onClick={() => addToCart(count)} >Agregar producto</button>
     </div>
-  );
+  )
 }
 
-export default ItemCount;
+export default ItemCount
